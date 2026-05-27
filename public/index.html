@@ -1,326 +1,720 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Free AI Tokens & API Credits</title>
+  <title>免费 AI Token / API 额度索引</title>
   <style>
     :root { color-scheme: dark; --bg:#080b12; --panel:#111827; --line:#243044; --text:#e5edf8; --muted:#96a3b8; --gold:#f3c969; --cyan:#7dd3fc; }
     * { box-sizing: border-box; }
     body { margin:0; font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: radial-gradient(circle at top left, #1e293b, transparent 32rem), var(--bg); color:var(--text); }
     header { padding: 5rem min(6vw, 5rem) 2rem; max-width: 1180px; margin: 0 auto; }
     .eyebrow { color: var(--gold); letter-spacing: .16em; text-transform: uppercase; font-size: .78rem; }
-    h1 { font-size: clamp(2.4rem, 8vw, 5.8rem); line-height: .92; margin: .5rem 0 1rem; }
-    .lead { color: var(--muted); font-size: 1.12rem; max-width: 760px; line-height: 1.7; }
+    h1 { font-size: clamp(2.4rem, 8vw, 5.8rem); line-height: .98; margin: .5rem 0 1rem; }
+    .lead { color: var(--muted); font-size: 1.12rem; max-width: 800px; line-height: 1.7; }
     .meta { display:flex; gap:1rem; flex-wrap:wrap; color:var(--muted); margin-top:1.5rem; }
     main { max-width: 1180px; margin: 0 auto; padding: 1rem min(6vw, 5rem) 5rem; }
     .toolbar { display:flex; justify-content:space-between; gap:1rem; align-items:center; margin-bottom:1.5rem; flex-wrap:wrap; }
     input { width:min(100%, 420px); background:#0b1220; border:1px solid var(--line); color:var(--text); border-radius:999px; padding:.8rem 1rem; }
-    .grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap:1rem; }
-    .card { border:1px solid var(--line); background: color-mix(in srgb, var(--panel) 88%, transparent); border-radius:24px; padding:1.2rem; box-shadow:0 20px 70px rgba(0,0,0,.22); }
-    .card-head { display:flex; justify-content:space-between; gap:1rem; align-items:flex-start; }
-    h2 { margin:0 0 .75rem; font-size:1.25rem; }
-    .badge { border:1px solid color-mix(in srgb, var(--cyan) 45%, transparent); color:var(--cyan); border-radius:999px; padding:.25rem .55rem; font-size:.75rem; white-space:nowrap; }
-    .offer { line-height:1.55; } .zh { color:#d7c7ff; }
+    .grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap:1rem; }
+    .card { border:1px solid var(--line); background: color-mix(in srgb, var(--panel) 88%, transparent); border-radius:24px; padding:1.1rem; box-shadow:0 20px 70px rgba(0,0,0,.22); }
+    .summary { width:100%; border:0; background:transparent; color:var(--text); display:grid; grid-template-columns:1fr auto; gap:.8rem; text-align:left; padding:0; cursor:pointer; }
+    .summary small { display:block; color:var(--cyan); margin-bottom:.3rem; }
+    .summary strong { display:block; font-size:1.25rem; }
+    .badge { border:1px solid color-mix(in srgb, var(--cyan) 45%, transparent); color:var(--cyan); border-radius:999px; padding:.25rem .55rem; font-size:.75rem; white-space:nowrap; align-self:start; }
+    .toggle { grid-column:1 / -1; color:var(--gold); font-size:.9rem; }
+    .offer { line-height:1.6; } .zh { color:#d7c7ff; }
+    .details { border-top:1px solid var(--line); margin-top:1rem; padding-top:1rem; }
     dl { display:grid; gap:.7rem; margin:1rem 0; } dl div { border-top:1px solid var(--line); padding-top:.7rem; } dt { color:var(--gold); font-size:.74rem; text-transform:uppercase; letter-spacing:.08em; } dd { margin:.25rem 0 0; color:var(--muted); line-height:1.5; }
     blockquote { border-left:3px solid var(--gold); margin:1rem 0; padding:.5rem 0 .5rem 1rem; color:#cbd5e1; font-size:.92rem; }
-    footer { display:flex; justify-content:space-between; gap:1rem; align-items:center; border-top:1px solid var(--line); padding-top:.85rem; color:var(--muted); font-size:.9rem; }
+    footer { display:flex; justify-content:space-between; gap:1rem; align-items:center; border-top:1px solid var(--line); padding-top:.85rem; color:var(--muted); font-size:.9rem; flex-wrap:wrap; }
+    .links { display:flex; gap:.8rem; flex-wrap:wrap; }
     a { color:var(--gold); text-decoration:none; } a:hover { text-decoration:underline; }
   </style>
 </head>
 <body>
   <header>
     <div class="eyebrow">LingTai maintained index</div>
-    <h1>Free AI Tokens<br />& API Credits</h1>
-    <p class="lead">A practical index of official free-tier, trial-credit, and daily free-quota programs for model APIs. 免费 AI Token / API 额度索引。Always verify the linked source before depending on any quota.</p>
-    <div class="meta"><span>Updated 2026-05-27T05:45:00Z</span><span>15 providers</span><a href="free-tokens.json">JSON data</a><a href="https://lingtai.ai/free-tokens">LingTai page</a></div>
+    <h1>免费 AI Token<br />/ API 额度索引</h1>
+    <p class="lead">收录可追溯到官方页面的免费层、试用金、新用户额度、每日免费配额和创业计划。每条卡片都可以点开查看额度、条件、注意事项和官方来源。</p>
+    <div class="meta"><span>更新 2026-05-27T06:15:00Z</span><span>27 条机会</span><a href="free-tokens.json">JSON 数据</a><a href="https://lingtai.ai/free-tokens">LingTai 页面</a></div>
   </header>
   <main>
-    <div class="toolbar"><strong id="count">15 offers</strong><input id="q" placeholder="Search provider, region, category…" /></div>
+    <div class="toolbar"><strong id="count">27 条机会</strong><input id="q" placeholder="搜索服务商、地区、额度、中文说明…" /></div>
     <section class="grid" id="grid">
       <article class="card" data-region="Global" data-category="free-tier">
-        <div class="card-head">
-          <h2>Google AI Studio / Gemini API</h2>
+        <button class="summary" type="button" aria-expanded="false" aria-controls="detail-1">
+          <span>
+            <small>Global</small>
+            <strong>Google AI Studio / Gemini API</strong>
+          </span>
           <span class="badge">free-tier</span>
-        </div>
-        <p class="offer">New Gemini API projects start on a Free Tier for eligible models, up to the published per-model free-tier rate limits.</p>
+          <span class="toggle">点开看详情</span>
+        </button>
         <p class="offer zh">Gemini API 新项目默认有 Free Tier，可在指定模型上按官方发布的免费层速率限制调用。</p>
-        <dl>
-          <div><dt>Amount</dt><dd>Model-specific free-tier rate limits</dd></div>
-          <div><dt>Eligibility</dt><dd>Google AI Studio / Gemini API account; billing optional until upgrading beyond the Free Tier.</dd></div>
-          <div><dt>Caveats</dt><dd>Free-tier traffic and limits vary by model and may differ from paid tiers; check current rate-limit table before use.</dd></div>
-        </dl>
-        <blockquote>New accounts begin on the Free Tier, which allows access to certain models in the Gemini API and AI Studio, up to the models&#x27; free tier rate limits.</blockquote>
-        <footer>
-          <span>Checked 2026-05-27</span>
-          <a href="https://ai.google.dev/gemini-api/docs/billing" target="_blank" rel="noopener noreferrer">Official source ↗</a>
-        </footer>
+        <div class="details" id="detail-1" hidden>
+          <p class="offer">New Gemini API projects start on a Free Tier for eligible models, up to the published per-model free-tier rate limits.</p>
+          <dl>
+            <div><dt>额度</dt><dd>Model-specific free-tier rate limits</dd></div>
+            <div><dt>领取条件</dt><dd>Google AI Studio / Gemini API account; billing optional until upgrading beyond the Free Tier.</dd></div>
+            <div><dt>注意事项</dt><dd>Free-tier traffic and limits vary by model and may differ from paid tiers; check current rate-limit table before use.</dd></div>
+          </dl>
+          <blockquote>New accounts begin on the Free Tier, which allows access to certain models in the Gemini API and AI Studio, up to the models&#x27; free tier rate limits.</blockquote>
+          <footer>
+            <span>检查日期 2026-05-27</span>
+            <span class="links"><a href="https://ai.google.dev/gemini-api/docs/billing" target="_blank" rel="noopener noreferrer">官方来源 ↗</a><a href="https://ai.google.dev/gemini-api/docs/rate-limits" target="_blank" rel="noopener noreferrer">更多官方信息 ↗</a></span>
+          </footer>
+        </div>
       </article>
-    
+
       <article class="card" data-region="Global" data-category="free-models">
-        <div class="card-head">
-          <h2>OpenRouter</h2>
+        <button class="summary" type="button" aria-expanded="false" aria-controls="detail-2">
+          <span>
+            <small>Global</small>
+            <strong>OpenRouter</strong>
+          </span>
           <span class="badge">free-models</span>
-        </div>
-        <p class="offer">OpenRouter exposes free model variants and an openrouter/free router for free inference.</p>
+          <span class="toggle">点开看详情</span>
+        </button>
         <p class="offer zh">OpenRouter 提供 `:free` 模型变体，以及 `openrouter/free` 免费推理路由。</p>
-        <dl>
-          <div><dt>Amount</dt><dd>Free models; free-model requests are rate-limited</dd></div>
-          <div><dt>Eligibility</dt><dd>OpenRouter account and API key.</dd></div>
-          <div><dt>Caveats</dt><dd>Free model availability changes; quality/latency/context depend on the selected upstream provider.</dd></div>
-        </dl>
-        <blockquote>The simplest way to get free inference. openrouter/free is a router that selects free models at random from the models available on OpenRouter.</blockquote>
-        <footer>
-          <span>Checked 2026-05-27</span>
-          <a href="https://openrouter.ai/openrouter/free" target="_blank" rel="noopener noreferrer">Official source ↗</a>
-        </footer>
-      </article>
-    
-      <article class="card" data-region="Global" data-category="free-tier">
-        <div class="card-head">
-          <h2>Groq</h2>
-          <span class="badge">free-tier</span>
+        <div class="details" id="detail-2" hidden>
+          <p class="offer">OpenRouter exposes free model variants and an openrouter/free router for free inference.</p>
+          <dl>
+            <div><dt>额度</dt><dd>Free models; free-model requests are rate-limited</dd></div>
+            <div><dt>领取条件</dt><dd>OpenRouter account and API key.</dd></div>
+            <div><dt>注意事项</dt><dd>Free model availability changes; quality/latency/context depend on the selected upstream provider.</dd></div>
+          </dl>
+          <blockquote>The simplest way to get free inference. openrouter/free is a router that selects free models at random from the models available on OpenRouter.</blockquote>
+          <footer>
+            <span>检查日期 2026-05-27</span>
+            <span class="links"><a href="https://openrouter.ai/openrouter/free" target="_blank" rel="noopener noreferrer">官方来源 ↗</a><a href="https://openrouter.ai/docs/api/reference/limits" target="_blank" rel="noopener noreferrer">更多官方信息 ↗</a></span>
+          </footer>
         </div>
-        <p class="offer">Groq provides a free developer tier subject to the published model rate limits.</p>
+      </article>
+
+      <article class="card" data-region="Global" data-category="free-tier">
+        <button class="summary" type="button" aria-expanded="false" aria-controls="detail-3">
+          <span>
+            <small>Global</small>
+            <strong>Groq</strong>
+          </span>
+          <span class="badge">free-tier</span>
+          <span class="toggle">点开看详情</span>
+        </button>
         <p class="offer zh">Groq 提供免费开发者层，按官方模型速率限制使用。</p>
-        <dl>
-          <div><dt>Amount</dt><dd>Published free-tier RPM/TPM/RPD limits by model</dd></div>
-          <div><dt>Eligibility</dt><dd>Groq Console account and API key.</dd></div>
-          <div><dt>Caveats</dt><dd>Limits are model-specific and may change; check the console docs before relying on a throughput number.</dd></div>
-        </dl>
-        <blockquote>Rate limits act as control measures to regulate how frequently users and applications can access our API within specified timeframes.</blockquote>
-        <footer>
-          <span>Checked 2026-05-27</span>
-          <a href="https://console.groq.com/docs/rate-limits" target="_blank" rel="noopener noreferrer">Official source ↗</a>
-        </footer>
+        <div class="details" id="detail-3" hidden>
+          <p class="offer">Groq provides a free developer tier subject to the published model rate limits.</p>
+          <dl>
+            <div><dt>额度</dt><dd>Published free-tier RPM/TPM/RPD limits by model</dd></div>
+            <div><dt>领取条件</dt><dd>Groq Console account and API key.</dd></div>
+            <div><dt>注意事项</dt><dd>Limits are model-specific and may change; check the console docs before relying on a throughput number.</dd></div>
+          </dl>
+          <blockquote>Rate limits act as control measures to regulate how frequently users and applications can access our API within specified timeframes.</blockquote>
+          <footer>
+            <span>检查日期 2026-05-27</span>
+            <span class="links"><a href="https://console.groq.com/docs/rate-limits" target="_blank" rel="noopener noreferrer">官方来源 ↗</a><a href="https://community.groq.com/t/is-there-a-free-tier-and-what-are-its-limits/790" target="_blank" rel="noopener noreferrer">更多官方信息 ↗</a></span>
+          </footer>
+        </div>
       </article>
-    
+
       <article class="card" data-region="Global" data-category="daily-free-allocation">
-        <div class="card-head">
-          <h2>Cloudflare Workers AI</h2>
+        <button class="summary" type="button" aria-expanded="false" aria-controls="detail-4">
+          <span>
+            <small>Global</small>
+            <strong>Cloudflare Workers AI</strong>
+          </span>
           <span class="badge">daily-free-allocation</span>
-        </div>
-        <p class="offer">Workers AI includes a daily free allocation on both Free and Paid Workers plans.</p>
+          <span class="toggle">点开看详情</span>
+        </button>
         <p class="offer zh">Workers AI 在 Free 和 Paid Workers 计划中都包含每日免费额度。</p>
-        <dl>
-          <div><dt>Amount</dt><dd>10,000 Neurons per day</dd></div>
-          <div><dt>Eligibility</dt><dd>Cloudflare account with Workers AI access.</dd></div>
-          <div><dt>Caveats</dt><dd>Neurons map differently to tokens/images/audio by model; compare the pricing table for each model.</dd></div>
-        </dl>
-        <blockquote>Our free allocation allows anyone to use a total of 10,000 Neurons per day at no charge.</blockquote>
-        <footer>
-          <span>Checked 2026-05-27</span>
-          <a href="https://developers.cloudflare.com/workers-ai/platform/pricing/" target="_blank" rel="noopener noreferrer">Official source ↗</a>
-        </footer>
+        <div class="details" id="detail-4" hidden>
+          <p class="offer">Workers AI includes a daily free allocation on both Free and Paid Workers plans.</p>
+          <dl>
+            <div><dt>额度</dt><dd>10,000 Neurons per day</dd></div>
+            <div><dt>领取条件</dt><dd>Cloudflare account with Workers AI access.</dd></div>
+            <div><dt>注意事项</dt><dd>Neurons map differently to tokens/images/audio by model; compare the pricing table for each model.</dd></div>
+          </dl>
+          <blockquote>Our free allocation allows anyone to use a total of 10,000 Neurons per day at no charge.</blockquote>
+          <footer>
+            <span>检查日期 2026-05-27</span>
+            <span class="links"><a href="https://developers.cloudflare.com/workers-ai/platform/pricing/" target="_blank" rel="noopener noreferrer">官方来源 ↗</a><a href="https://developers.cloudflare.com/workers-ai/" target="_blank" rel="noopener noreferrer">更多官方信息 ↗</a></span>
+          </footer>
+        </div>
       </article>
-    
+
       <article class="card" data-region="Global" data-category="trial-key">
-        <div class="card-head">
-          <h2>Cohere</h2>
+        <button class="summary" type="button" aria-expanded="false" aria-controls="detail-5">
+          <span>
+            <small>Global</small>
+            <strong>Cohere</strong>
+          </span>
           <span class="badge">trial-key</span>
-        </div>
-        <p class="offer">Cohere gives every registered user a free, rate-limited trial/evaluation API key.</p>
+          <span class="toggle">点开看详情</span>
+        </button>
         <p class="offer zh">Cohere 注册用户可获得免费但限速的 trial/evaluation API key。</p>
-        <dl>
-          <div><dt>Amount</dt><dd>Rate-limited evaluation key</dd></div>
-          <div><dt>Eligibility</dt><dd>Cohere account registration.</dd></div>
-          <div><dt>Caveats</dt><dd>Trial keys are not for production; upgrade to a production key for higher limits/production use.</dd></div>
-        </dl>
-        <blockquote>Cohere offers two kinds of API keys: evaluation keys (free but limited in usage), and production keys (paid and much less limited in usage).</blockquote>
-        <footer>
-          <span>Checked 2026-05-27</span>
-          <a href="https://docs.cohere.com/docs/rate-limits" target="_blank" rel="noopener noreferrer">Official source ↗</a>
-        </footer>
+        <div class="details" id="detail-5" hidden>
+          <p class="offer">Cohere gives every registered user a free, rate-limited trial/evaluation API key.</p>
+          <dl>
+            <div><dt>额度</dt><dd>Rate-limited evaluation key</dd></div>
+            <div><dt>领取条件</dt><dd>Cohere account registration.</dd></div>
+            <div><dt>注意事项</dt><dd>Trial keys are not for production; upgrade to a production key for higher limits/production use.</dd></div>
+          </dl>
+          <blockquote>Cohere offers two kinds of API keys: evaluation keys (free but limited in usage), and production keys (paid and much less limited in usage).</blockquote>
+          <footer>
+            <span>检查日期 2026-05-27</span>
+            <span class="links"><a href="https://docs.cohere.com/docs/rate-limits" target="_blank" rel="noopener noreferrer">官方来源 ↗</a><a href="https://docs.cohere.com/docs/going-live" target="_blank" rel="noopener noreferrer">更多官方信息 ↗</a></span>
+          </footer>
+        </div>
       </article>
-    
+
       <article class="card" data-region="Global" data-category="free-tier">
-        <div class="card-head">
-          <h2>Mistral AI La Plateforme</h2>
+        <button class="summary" type="button" aria-expanded="false" aria-controls="detail-6">
+          <span>
+            <small>Global</small>
+            <strong>Mistral AI La Plateforme</strong>
+          </span>
           <span class="badge">free-tier</span>
-        </div>
-        <p class="offer">Mistral introduced a free API tier on La Plateforme; exact limits are shown in the workspace Admin &gt; Limits page.</p>
+          <span class="toggle">点开看详情</span>
+        </button>
         <p class="offer zh">Mistral 在 La Plateforme 引入了免费 API 层；具体额度需在 Workspace Admin &gt; Limits 查看。</p>
-        <dl>
-          <div><dt>Amount</dt><dd>Workspace-specific free API tier limits</dd></div>
-          <div><dt>Eligibility</dt><dd>Mistral AI La Plateforme workspace.</dd></div>
-          <div><dt>Caveats</dt><dd>Current numerical limits are account/workspace-specific; verify inside the dashboard.</dd></div>
-        </dl>
-        <blockquote>We introduced a free API tier on La Plateforme.</blockquote>
-        <footer>
-          <span>Checked 2026-05-27</span>
-          <a href="https://docs.mistral.ai/getting-started/changelog/" target="_blank" rel="noopener noreferrer">Official source ↗</a>
-        </footer>
+        <div class="details" id="detail-6" hidden>
+          <p class="offer">Mistral introduced a free API tier on La Plateforme; exact limits are shown in the workspace Admin &gt; Limits page.</p>
+          <dl>
+            <div><dt>额度</dt><dd>Workspace-specific free API tier limits</dd></div>
+            <div><dt>领取条件</dt><dd>Mistral AI La Plateforme workspace.</dd></div>
+            <div><dt>注意事项</dt><dd>Current numerical limits are account/workspace-specific; verify inside the dashboard.</dd></div>
+          </dl>
+          <blockquote>We introduced a free API tier on La Plateforme.</blockquote>
+          <footer>
+            <span>检查日期 2026-05-27</span>
+            <span class="links"><a href="https://docs.mistral.ai/getting-started/changelog/" target="_blank" rel="noopener noreferrer">官方来源 ↗</a><a href="https://docs.mistral.ai/admin/user-management-finops/tier" target="_blank" rel="noopener noreferrer">更多官方信息 ↗</a></span>
+          </footer>
+        </div>
       </article>
-    
+
       <article class="card" data-region="Global" data-category="developer-program">
-        <div class="card-head">
-          <h2>NVIDIA NIM / API Catalog</h2>
+        <button class="summary" type="button" aria-expanded="false" aria-controls="detail-7">
+          <span>
+            <small>Global</small>
+            <strong>NVIDIA NIM / API Catalog</strong>
+          </span>
           <span class="badge">developer-program</span>
-        </div>
-        <p class="offer">The free NVIDIA Developer Program provides access to NIMs through the NVIDIA API Catalog; NVIDIA also advertises a free 90-day AI Enterprise trial for enterprise-grade access.</p>
+          <span class="toggle">点开看详情</span>
+        </button>
         <p class="offer zh">免费 NVIDIA Developer Program 可通过 NVIDIA API Catalog 访问 NIM；企业级访问另有 90 天 AI Enterprise trial。</p>
-        <dl>
-          <div><dt>Amount</dt><dd>API Catalog access; 90-day AI Enterprise trial option</dd></div>
-          <div><dt>Eligibility</dt><dd>NVIDIA Developer Program account; business email may be required for enterprise trial.</dd></div>
-          <div><dt>Caveats</dt><dd>Catalog access and hosted endpoints can differ from self-hosted NIM licensing; read terms before production use.</dd></div>
-        </dl>
-        <blockquote>Join the free NVIDIA Developer Program and access NIMs through the NVIDIA API Catalog.</blockquote>
-        <footer>
-          <span>Checked 2026-05-27</span>
-          <a href="https://docs.nvidia.com/nim/large-language-models/latest/introduction.html" target="_blank" rel="noopener noreferrer">Official source ↗</a>
-        </footer>
-      </article>
-    
-      <article class="card" data-region="China mainland" data-category="new-user-quota">
-        <div class="card-head">
-          <h2>Alibaba Cloud Bailian / Model Studio</h2>
-          <span class="badge">new-user-quota</span>
+        <div class="details" id="detail-7" hidden>
+          <p class="offer">The free NVIDIA Developer Program provides access to NIMs through the NVIDIA API Catalog; NVIDIA also advertises a free 90-day AI Enterprise trial for enterprise-grade access.</p>
+          <dl>
+            <div><dt>额度</dt><dd>API Catalog access; 90-day AI Enterprise trial option</dd></div>
+            <div><dt>领取条件</dt><dd>NVIDIA Developer Program account; business email may be required for enterprise trial.</dd></div>
+            <div><dt>注意事项</dt><dd>Catalog access and hosted endpoints can differ from self-hosted NIM licensing; read terms before production use.</dd></div>
+          </dl>
+          <blockquote>Join the free NVIDIA Developer Program and access NIMs through the NVIDIA API Catalog.</blockquote>
+          <footer>
+            <span>检查日期 2026-05-27</span>
+            <span class="links"><a href="https://docs.nvidia.com/nim/large-language-models/latest/introduction.html" target="_blank" rel="noopener noreferrer">官方来源 ↗</a><a href="https://build.nvidia.com/" target="_blank" rel="noopener noreferrer">更多官方信息 ↗</a></span>
+          </footer>
         </div>
-        <p class="offer">New users receive model-specific newcomer free quota when first activating Alibaba Cloud Bailian China mainland edition.</p>
+      </article>
+
+      <article class="card" data-region="China mainland" data-category="new-user-quota">
+        <button class="summary" type="button" aria-expanded="false" aria-controls="detail-8">
+          <span>
+            <small>China mainland</small>
+            <strong>Alibaba Cloud Bailian / Model Studio</strong>
+          </span>
+          <span class="badge">new-user-quota</span>
+          <span class="toggle">点开看详情</span>
+        </button>
         <p class="offer zh">首次开通阿里云百炼中国内地版时，平台会自动发放各模型新人专属免费额度。</p>
-        <dl>
-          <div><dt>Amount</dt><dd>Model-specific free quota; valid 30–90 days</dd></div>
-          <div><dt>Eligibility</dt><dd>Alibaba Cloud account activating Bailian China mainland edition.</dd></div>
-          <div><dt>Caveats</dt><dd>Only China mainland edition has the free quota; quota covers real-time inference fees, not every scenario.</dd></div>
-        </dl>
-        <blockquote>仅中国内地版模型享有免费额度，其他地域无免费额度。免费额度的有效期为 30～90 天。</blockquote>
-        <footer>
-          <span>Checked 2026-05-27</span>
-          <a href="https://help.aliyun.com/zh/model-studio/new-free-quota" target="_blank" rel="noopener noreferrer">Official source ↗</a>
-        </footer>
+        <div class="details" id="detail-8" hidden>
+          <p class="offer">New users receive model-specific newcomer free quota when first activating Alibaba Cloud Bailian China mainland edition.</p>
+          <dl>
+            <div><dt>额度</dt><dd>Model-specific free quota; valid 30–90 days</dd></div>
+            <div><dt>领取条件</dt><dd>Alibaba Cloud account activating Bailian China mainland edition.</dd></div>
+            <div><dt>注意事项</dt><dd>Only China mainland edition has the free quota; quota covers real-time inference fees, not every scenario.</dd></div>
+          </dl>
+          <blockquote>仅中国内地版模型享有免费额度，其他地域无免费额度。免费额度的有效期为 30～90 天。</blockquote>
+          <footer>
+            <span>检查日期 2026-05-27</span>
+            <span class="links"><a href="https://help.aliyun.com/zh/model-studio/new-free-quota" target="_blank" rel="noopener noreferrer">官方来源 ↗</a><a href="https://bailian.console.aliyun.com/" target="_blank" rel="noopener noreferrer">更多官方信息 ↗</a></span>
+          </footer>
+        </div>
       </article>
-    
+
       <article class="card" data-region="China mainland" data-category="new-user-quota">
-        <div class="card-head">
-          <h2>Baidu Qianfan</h2>
+        <button class="summary" type="button" aria-expanded="false" aria-controls="detail-9">
+          <span>
+            <small>China mainland</small>
+            <strong>Baidu Qianfan</strong>
+          </span>
           <span class="badge">new-user-quota</span>
-        </div>
-        <p class="offer">New users receive free Tokens quota automatically after activating Qianfan and agreeing to the user agreement.</p>
+          <span class="toggle">点开看详情</span>
+        </button>
         <p class="offer zh">访问千帆平台并同意协议后，系统自动开通平台并发放新用户免费 Tokens 额度。</p>
-        <dl>
-          <div><dt>Amount</dt><dd>Model-specific free token quotas and validity periods</dd></div>
-          <div><dt>Eligibility</dt><dd>Baidu Cloud / Qianfan new user.</dd></div>
-          <div><dt>Caveats</dt><dd>Quota applies to preset model online inference token consumption, not batch inference.</dd></div>
-        </dl>
-        <blockquote>系统将自动开通千帆大模型平台并发放新用户免费Tokens额度。</blockquote>
-        <footer>
-          <span>Checked 2026-05-27</span>
-          <a href="https://cloud.baidu.com/doc/qianfan/s/Imi2rpirg" target="_blank" rel="noopener noreferrer">Official source ↗</a>
-        </footer>
+        <div class="details" id="detail-9" hidden>
+          <p class="offer">New users receive free Tokens quota automatically after activating Qianfan and agreeing to the user agreement.</p>
+          <dl>
+            <div><dt>额度</dt><dd>Model-specific free token quotas and validity periods</dd></div>
+            <div><dt>领取条件</dt><dd>Baidu Cloud / Qianfan new user.</dd></div>
+            <div><dt>注意事项</dt><dd>Quota applies to preset model online inference token consumption, not batch inference.</dd></div>
+          </dl>
+          <blockquote>系统将自动开通千帆大模型平台并发放新用户免费Tokens额度。</blockquote>
+          <footer>
+            <span>检查日期 2026-05-27</span>
+            <span class="links"><a href="https://cloud.baidu.com/doc/qianfan/s/Imi2rpirg" target="_blank" rel="noopener noreferrer">官方来源 ↗</a><a href="https://cloud.baidu.com/product-s/qianfan_home" target="_blank" rel="noopener noreferrer">更多官方信息 ↗</a></span>
+          </footer>
+        </div>
       </article>
-    
+
       <article class="card" data-region="China mainland" data-category="daily-free-quota">
-        <div class="card-head">
-          <h2>Volcengine Ark / Doubao</h2>
+        <button class="summary" type="button" aria-expanded="false" aria-controls="detail-10">
+          <span>
+            <small>China mainland</small>
+            <strong>Volcengine Ark / Doubao</strong>
+          </span>
           <span class="badge">daily-free-quota</span>
-        </div>
-        <p class="offer">Volcengine Ark advertises daily free inference quota for eligible models on its model service platform.</p>
+          <span class="toggle">点开看详情</span>
+        </button>
         <p class="offer zh">火山方舟提供符合条件模型的每日免费推理额度活动。</p>
-        <dl>
-          <div><dt>Amount</dt><dd>Up to 50M free tokens per model per day (per product-page wording)</dd></div>
-          <div><dt>Eligibility</dt><dd>Volcengine Ark account; eligible models/activity terms apply.</dd></div>
-          <div><dt>Caveats</dt><dd>Activity rules and eligible models can change; verify the free-inference-quota activity page.</dd></div>
-        </dl>
-        <blockquote>领每日单模型最高5000万免费Tokens。</blockquote>
-        <footer>
-          <span>Checked 2026-05-27</span>
-          <a href="https://www.volcengine.com/docs/82379/1399514?redirect=1&amp;lang=zh" target="_blank" rel="noopener noreferrer">Official source ↗</a>
-        </footer>
+        <div class="details" id="detail-10" hidden>
+          <p class="offer">Volcengine Ark advertises daily free inference quota for eligible models on its model service platform.</p>
+          <dl>
+            <div><dt>额度</dt><dd>Up to 50M free tokens per model per day (per product-page wording)</dd></div>
+            <div><dt>领取条件</dt><dd>Volcengine Ark account; eligible models/activity terms apply.</dd></div>
+            <div><dt>注意事项</dt><dd>Activity rules and eligible models can change; verify the free-inference-quota activity page.</dd></div>
+          </dl>
+          <blockquote>领每日单模型最高5000万免费Tokens。</blockquote>
+          <footer>
+            <span>检查日期 2026-05-27</span>
+            <span class="links"><a href="https://www.volcengine.com/docs/82379/1399514?redirect=1&amp;lang=zh" target="_blank" rel="noopener noreferrer">官方来源 ↗</a><a href="https://www.volcengine.com/product/ark" target="_blank" rel="noopener noreferrer">更多官方信息 ↗</a></span>
+          </footer>
+        </div>
       </article>
-    
+
       <article class="card" data-region="China / Global developer community" data-category="free-api-inference">
-        <div class="card-head">
-          <h2>ModelScope API Inference</h2>
+        <button class="summary" type="button" aria-expanded="false" aria-controls="detail-11">
+          <span>
+            <small>China / Global developer community</small>
+            <strong>ModelScope API Inference</strong>
+          </span>
           <span class="badge">free-api-inference</span>
-        </div>
-        <p class="offer">ModelScope API Inference offers open-source models as standardized API services free of charge for developer experience.</p>
+          <span class="toggle">点开看详情</span>
+        </button>
         <p class="offer zh">ModelScope API Inference 将开源模型标准化为 API 服务，供开发者免费体验。</p>
-        <dl>
-          <div><dt>Amount</dt><dd>Free API Inference usage subject to platform limits</dd></div>
-          <div><dt>Eligibility</dt><dd>ModelScope account/API access.</dd></div>
-          <div><dt>Caveats</dt><dd>The service is described as non-commercial/non-profit; limits and supported models vary.</dd></div>
-        </dl>
-        <blockquote>API Inference ... offering them free of charge for developers to experience.</blockquote>
-        <footer>
-          <span>Checked 2026-05-27</span>
-          <a href="https://www.modelscope.cn/docs/model-service/API-Inference/limits" target="_blank" rel="noopener noreferrer">Official source ↗</a>
-        </footer>
+        <div class="details" id="detail-11" hidden>
+          <p class="offer">ModelScope API Inference offers open-source models as standardized API services free of charge for developer experience.</p>
+          <dl>
+            <div><dt>额度</dt><dd>Free API Inference usage subject to platform limits</dd></div>
+            <div><dt>领取条件</dt><dd>ModelScope account/API access.</dd></div>
+            <div><dt>注意事项</dt><dd>The service is described as non-commercial/non-profit; limits and supported models vary.</dd></div>
+          </dl>
+          <blockquote>API Inference ... offering them free of charge for developers to experience.</blockquote>
+          <footer>
+            <span>检查日期 2026-05-27</span>
+            <span class="links"><a href="https://www.modelscope.cn/docs/model-service/API-Inference/limits" target="_blank" rel="noopener noreferrer">官方来源 ↗</a><a href="https://www.modelscope.cn/home" target="_blank" rel="noopener noreferrer">更多官方信息 ↗</a></span>
+          </footer>
+        </div>
       </article>
-    
+
       <article class="card" data-region="Global" data-category="signup-credits">
-        <div class="card-head">
-          <h2>Fireworks AI</h2>
+        <button class="summary" type="button" aria-expanded="false" aria-controls="detail-12">
+          <span>
+            <small>Global</small>
+            <strong>Fireworks AI</strong>
+          </span>
           <span class="badge">signup-credits</span>
-        </div>
-        <p class="offer">Fireworks pricing page advertises free starting credits for trying serverless inference.</p>
+          <span class="toggle">点开看详情</span>
+        </button>
         <p class="offer zh">Fireworks 定价页显示提供起步免费 credits 用于试用 serverless inference。</p>
-        <dl>
-          <div><dt>Amount</dt><dd>$1 free credits</dd></div>
-          <div><dt>Eligibility</dt><dd>Fireworks account signup.</dd></div>
-          <div><dt>Caveats</dt><dd>Small trial credit; exact availability may vary by account and region.</dd></div>
-        </dl>
-        <blockquote>Get started with $1 in free credits.</blockquote>
-        <footer>
-          <span>Checked 2026-05-27</span>
-          <a href="https://fireworks.ai/pricing" target="_blank" rel="noopener noreferrer">Official source ↗</a>
-        </footer>
+        <div class="details" id="detail-12" hidden>
+          <p class="offer">Fireworks pricing page advertises free starting credits for trying serverless inference.</p>
+          <dl>
+            <div><dt>额度</dt><dd>$1 free credits</dd></div>
+            <div><dt>领取条件</dt><dd>Fireworks account signup.</dd></div>
+            <div><dt>注意事项</dt><dd>Small trial credit; exact availability may vary by account and region.</dd></div>
+          </dl>
+          <blockquote>Get started with $1 in free credits.</blockquote>
+          <footer>
+            <span>检查日期 2026-05-27</span>
+            <span class="links"><a href="https://fireworks.ai/pricing" target="_blank" rel="noopener noreferrer">官方来源 ↗</a><a href="https://docs.fireworks.ai/" target="_blank" rel="noopener noreferrer">更多官方信息 ↗</a></span>
+          </footer>
+        </div>
       </article>
-    
+
       <article class="card" data-region="Global" data-category="free-credits">
-        <div class="card-head">
-          <h2>Hugging Face Inference Providers</h2>
+        <button class="summary" type="button" aria-expanded="false" aria-controls="detail-13">
+          <span>
+            <small>Global</small>
+            <strong>Hugging Face Inference Providers</strong>
+          </span>
           <span class="badge">free-credits</span>
-        </div>
-        <p class="offer">Hugging Face Inference Providers pricing documents free credits to get started across supported inference providers.</p>
+          <span class="toggle">点开看详情</span>
+        </button>
         <p class="offer zh">Hugging Face Inference Providers 定价文档提供用于开始体验的免费 credits。</p>
-        <dl>
-          <div><dt>Amount</dt><dd>Free credits to get started</dd></div>
-          <div><dt>Eligibility</dt><dd>Hugging Face account; provider/model availability varies.</dd></div>
-          <div><dt>Caveats</dt><dd>Centralized pay-as-you-go service; free credits and provider access can change.</dd></div>
-        </dl>
-        <blockquote>Free Credits to Get Started.</blockquote>
-        <footer>
-          <span>Checked 2026-05-27</span>
-          <a href="https://huggingface.co/docs/inference-providers/pricing" target="_blank" rel="noopener noreferrer">Official source ↗</a>
-        </footer>
+        <div class="details" id="detail-13" hidden>
+          <p class="offer">Hugging Face Inference Providers pricing documents free credits to get started across supported inference providers.</p>
+          <dl>
+            <div><dt>额度</dt><dd>Free credits to get started</dd></div>
+            <div><dt>领取条件</dt><dd>Hugging Face account; provider/model availability varies.</dd></div>
+            <div><dt>注意事项</dt><dd>Centralized pay-as-you-go service; free credits and provider access can change.</dd></div>
+          </dl>
+          <blockquote>Free Credits to Get Started.</blockquote>
+          <footer>
+            <span>检查日期 2026-05-27</span>
+            <span class="links"><a href="https://huggingface.co/docs/inference-providers/pricing" target="_blank" rel="noopener noreferrer">官方来源 ↗</a><a href="https://huggingface.co/docs/inference-providers/index" target="_blank" rel="noopener noreferrer">更多官方信息 ↗</a></span>
+          </footer>
+        </div>
       </article>
-    
+
       <article class="card" data-region="Global" data-category="starter-credits">
-        <div class="card-head">
-          <h2>Anthropic Claude API</h2>
+        <button class="summary" type="button" aria-expanded="false" aria-controls="detail-14">
+          <span>
+            <small>Global</small>
+            <strong>Anthropic Claude API</strong>
+          </span>
           <span class="badge">starter-credits</span>
-        </div>
-        <p class="offer">Anthropic states that new users receive a small amount of free credits to test the Claude API.</p>
+          <span class="toggle">点开看详情</span>
+        </button>
         <p class="offer zh">Anthropic 文档称新用户会获得少量免费 credits 用于测试 Claude API。</p>
-        <dl>
-          <div><dt>Amount</dt><dd>Small amount of free test credits</dd></div>
-          <div><dt>Eligibility</dt><dd>New Anthropic Console/API users.</dd></div>
-          <div><dt>Caveats</dt><dd>Amount is not advertised as a fixed public number; check the console/billing page after signup.</dd></div>
-        </dl>
-        <blockquote>New users receive a small amount of free credits to test the API.</blockquote>
-        <footer>
-          <span>Checked 2026-05-27</span>
-          <a href="https://platform.claude.com/docs/en/about-claude/pricing" target="_blank" rel="noopener noreferrer">Official source ↗</a>
-        </footer>
-      </article>
-    
-      <article class="card" data-region="Global" data-category="free-get-started">
-        <div class="card-head">
-          <h2>GitHub Models</h2>
-          <span class="badge">free-get-started</span>
+        <div class="details" id="detail-14" hidden>
+          <p class="offer">Anthropic states that new users receive a small amount of free credits to test the Claude API.</p>
+          <dl>
+            <div><dt>额度</dt><dd>Small amount of free test credits</dd></div>
+            <div><dt>领取条件</dt><dd>New Anthropic Console/API users.</dd></div>
+            <div><dt>注意事项</dt><dd>Amount is not advertised as a fixed public number; check the console/billing page after signup.</dd></div>
+          </dl>
+          <blockquote>New users receive a small amount of free credits to test the API.</blockquote>
+          <footer>
+            <span>检查日期 2026-05-27</span>
+            <span class="links"><a href="https://platform.claude.com/docs/en/about-claude/pricing" target="_blank" rel="noopener noreferrer">官方来源 ↗</a><a href="https://console.anthropic.com/" target="_blank" rel="noopener noreferrer">更多官方信息 ↗</a></span>
+          </footer>
         </div>
-        <p class="offer">GitHub Models is free for everyone to get started building AI and can be used directly within GitHub.</p>
+      </article>
+
+      <article class="card" data-region="Global" data-category="free-get-started">
+        <button class="summary" type="button" aria-expanded="false" aria-controls="detail-15">
+          <span>
+            <small>Global</small>
+            <strong>GitHub Models</strong>
+          </span>
+          <span class="badge">free-get-started</span>
+          <span class="toggle">点开看详情</span>
+        </button>
         <p class="offer zh">GitHub Models 对所有人免费开放入门体验，可直接在 GitHub 内使用。</p>
-        <dl>
-          <div><dt>Amount</dt><dd>Free getting-started access subject to GitHub Models limits</dd></div>
-          <div><dt>Eligibility</dt><dd>GitHub account with GitHub Models access.</dd></div>
-          <div><dt>Caveats</dt><dd>Preview/product limits and model availability may change.</dd></div>
-        </dl>
-        <blockquote>GitHub Models is free for everyone to get started building AI with and can be leveraged directly within GitHub.</blockquote>
-        <footer>
-          <span>Checked 2026-05-27</span>
-          <a href="https://github.com/features/models" target="_blank" rel="noopener noreferrer">Official source ↗</a>
-        </footer>
+        <div class="details" id="detail-15" hidden>
+          <p class="offer">GitHub Models is free for everyone to get started building AI and can be used directly within GitHub.</p>
+          <dl>
+            <div><dt>额度</dt><dd>Free getting-started access subject to GitHub Models limits</dd></div>
+            <div><dt>领取条件</dt><dd>GitHub account with GitHub Models access.</dd></div>
+            <div><dt>注意事项</dt><dd>Preview/product limits and model availability may change.</dd></div>
+          </dl>
+          <blockquote>GitHub Models is free for everyone to get started building AI with and can be leveraged directly within GitHub.</blockquote>
+          <footer>
+            <span>检查日期 2026-05-27</span>
+            <span class="links"><a href="https://github.com/features/models" target="_blank" rel="noopener noreferrer">官方来源 ↗</a><a href="https://docs.github.com/en/github-models" target="_blank" rel="noopener noreferrer">更多官方信息 ↗</a></span>
+          </footer>
+        </div>
+      </article>
+
+      <article class="card" data-region="Global" data-category="free-tier">
+        <button class="summary" type="button" aria-expanded="false" aria-controls="detail-16">
+          <span>
+            <small>Global</small>
+            <strong>Cerebras Inference API</strong>
+          </span>
+          <span class="badge">free-tier</span>
+          <span class="toggle">点开看详情</span>
+        </button>
+        <p class="offer zh">Cerebras 官网价格页列出 Inference API 的 Free 方案，可免费开始使用 Cerebras 驱动的模型，适合测试高速推理。</p>
+        <div class="details" id="detail-16" hidden>
+          <p class="offer">Cerebras lists a Free plan for Inference API access, intended as the easiest way to start with Cerebras-powered models.</p>
+          <dl>
+            <div><dt>额度</dt><dd>Free plan; current model access and limits are published by Cerebras and may change.</dd></div>
+            <div><dt>领取条件</dt><dd>Cerebras Cloud account / API access; verify current signup and regional availability on the official pricing page.</dd></div>
+            <div><dt>注意事项</dt><dd>Free-tier limits, model list, and support level can change; check pricing and dashboard before production use.</dd></div>
+          </dl>
+          <blockquote>Inference API access — Free — The easiest way to get started with Cerebras; access to all Cerebras powered models.</blockquote>
+          <footer>
+            <span>检查日期 2026-05-27</span>
+            <span class="links"><a href="https://www.cerebras.ai/pricing" target="_blank" rel="noopener noreferrer">官方来源 ↗</a><a href="https://cloud.cerebras.ai/" target="_blank" rel="noopener noreferrer">更多官方信息 ↗</a></span>
+          </footer>
+        </div>
+      </article>
+
+      <article class="card" data-region="Global" data-category="signup-credits">
+        <button class="summary" type="button" aria-expanded="false" aria-controls="detail-17">
+          <span>
+            <small>Global</small>
+            <strong>AI21 Studio / Jamba API</strong>
+          </span>
+          <span class="badge">signup-credits</span>
+          <span class="toggle">点开看详情</span>
+        </button>
+        <p class="offer zh">AI21 官方文档说明：新账号可获得平台试用额度，可用于 API、SDK 和 Playground。</p>
+        <div class="details" id="detail-17" hidden>
+          <p class="offer">New AI21 accounts receive a limited-time platform credit usable across APIs, SDK, and playground.</p>
+          <dl>
+            <div><dt>额度</dt><dd>$10 credit, valid for three months (per AI21 documentation).</dd></div>
+            <div><dt>领取条件</dt><dd>New AI21 Studio account.</dd></div>
+            <div><dt>注意事项</dt><dd>Credit expires after the published window; pricing and eligible products may change.</dd></div>
+          </dl>
+          <blockquote>New accounts are given a $10 credit good for three months on the AI21 platform. You can use your credit for all usage of the APIs, the SDK, and the playground.</blockquote>
+          <footer>
+            <span>检查日期 2026-05-27</span>
+            <span class="links"><a href="https://docs.ai21.com/docs/usage-cost" target="_blank" rel="noopener noreferrer">官方来源 ↗</a><a href="https://docs.ai21.com/docs/managing-your-account" target="_blank" rel="noopener noreferrer">更多官方信息 ↗</a></span>
+          </footer>
+        </div>
+      </article>
+
+      <article class="card" data-region="Global / Korea-friendly" data-category="signup-credits">
+        <button class="summary" type="button" aria-expanded="false" aria-controls="detail-18">
+          <span>
+            <small>Global / Korea-friendly</small>
+            <strong>Upstage Console / Solar API</strong>
+          </span>
+          <span class="badge">signup-credits</span>
+          <span class="toggle">点开看详情</span>
+        </button>
+        <p class="offer zh">Upstage Console 登录/Key 页面显示注册赠送免费额度，可用于体验 Solar 等 API 能力。</p>
+        <div class="details" id="detail-18" hidden>
+          <p class="offer">Upstage Console advertises free signup credit for API users on its console pages.</p>
+          <dl>
+            <div><dt>额度</dt><dd>$10 free credit shown on Upstage Console signup pages.</dd></div>
+            <div><dt>领取条件</dt><dd>New Upstage Console account.</dd></div>
+            <div><dt>注意事项</dt><dd>Console-gated offer; verify availability after login and before relying on a fixed amount.</dd></div>
+          </dl>
+          <blockquote>Sign up to receive $10 free credit!</blockquote>
+          <footer>
+            <span>检查日期 2026-05-27</span>
+            <span class="links"><a href="https://console.upstage.ai/api-keys?api=chat-reasoning" target="_blank" rel="noopener noreferrer">官方来源 ↗</a><a href="https://console.upstage.ai/" target="_blank" rel="noopener noreferrer">更多官方信息 ↗</a></span>
+          </footer>
+        </div>
+      </article>
+
+      <article class="card" data-region="Global" data-category="signup-credits">
+        <button class="summary" type="button" aria-expanded="false" aria-controls="detail-19">
+          <span>
+            <small>Global</small>
+            <strong>AssemblyAI</strong>
+          </span>
+          <span class="badge">signup-credits</span>
+          <span class="toggle">点开看详情</span>
+        </button>
+        <p class="offer zh">AssemblyAI 官方账号文档说明，新账号有免费额度，可用于录音转写、实时转写、语音理解和 Guardrails。</p>
+        <div class="details" id="detail-19" hidden>
+          <p class="offer">AssemblyAI gives new accounts free API credits for speech-to-text and speech-understanding products.</p>
+          <dl>
+            <div><dt>额度</dt><dd>$50 in free credits; docs state credits do not expire until used.</dd></div>
+            <div><dt>领取条件</dt><dd>New AssemblyAI account on the free trial.</dd></div>
+            <div><dt>注意事项</dt><dd>Credit card is needed when upgrading after free credits are exhausted; supported products follow AssemblyAI account terms.</dd></div>
+          </dl>
+          <blockquote>New accounts receive $50 in free credits for Pre-recorded STT, Streaming STT, Speech Understanding, and Guardrails. Credits do not expire.</blockquote>
+          <footer>
+            <span>检查日期 2026-05-27</span>
+            <span class="links"><a href="https://www.assemblyai.com/docs/account-management" target="_blank" rel="noopener noreferrer">官方来源 ↗</a><a href="https://www.assemblyai.com/docs/faq/do-my-free-credits-expire" target="_blank" rel="noopener noreferrer">更多官方信息 ↗</a></span>
+          </footer>
+        </div>
+      </article>
+
+      <article class="card" data-region="Global" data-category="free-plan">
+        <button class="summary" type="button" aria-expanded="false" aria-controls="detail-20">
+          <span>
+            <small>Global</small>
+            <strong>ElevenLabs API</strong>
+          </span>
+          <span class="badge">free-plan</span>
+          <span class="toggle">点开看详情</span>
+        </button>
+        <p class="offer zh">ElevenLabs 官方计费文档列出 Free 公共套餐；免费套餐可用于体验语音/音频 API，后续可按需充值。</p>
+        <div class="details" id="detail-20" hidden>
+          <p class="offer">ElevenLabs includes a Free public plan and supports Pay As You Go even from self-serve plans including free.</p>
+          <dl>
+            <div><dt>额度</dt><dd>Free plan with included monthly credit quota; exact quota depends on current ElevenLabs plan table.</dd></div>
+            <div><dt>领取条件</dt><dd>ElevenLabs account on the Free plan.</dd></div>
+            <div><dt>注意事项</dt><dd>Monthly credit amount and feature access vary by plan and may change; check the live billing/plan page.</dd></div>
+          </dl>
+          <blockquote>We offer five public plans: Free, Starter, Creator, Pro, Scale, and Business.</blockquote>
+          <footer>
+            <span>检查日期 2026-05-27</span>
+            <span class="links"><a href="https://elevenlabs.io/docs/overview/administration/billing" target="_blank" rel="noopener noreferrer">官方来源 ↗</a><a href="https://elevenlabs.io/docs/overview/administration/pay-as-you-go" target="_blank" rel="noopener noreferrer">更多官方信息 ↗</a></span>
+          </footer>
+        </div>
+      </article>
+
+      <article class="card" data-region="Global" data-category="free-tier">
+        <button class="summary" type="button" aria-expanded="false" aria-controls="detail-21">
+          <span>
+            <small>Global</small>
+            <strong>fal.ai</strong>
+          </span>
+          <span class="badge">free-tier</span>
+          <span class="toggle">点开看详情</span>
+        </button>
+        <p class="offer zh">fal.ai 官方价格页写有 free tier，可用于开始体验图像、视频、3D、音频等生成模型；Sandbox/Playground 还有单独免费券。</p>
+        <div class="details" id="detail-21" hidden>
+          <p class="offer">fal.ai advertises a free tier for getting started with media-generation model APIs, plus separate sandbox/playground credits.</p>
+          <dl>
+            <div><dt>额度</dt><dd>Free tier; sandbox/free request coupons are separate and may be limited to Playground/Sandbox.</dd></div>
+            <div><dt>领取条件</dt><dd>fal.ai account; verify whether a specific credit is API-usable or sandbox-only.</dd></div>
+            <div><dt>注意事项</dt><dd>fal docs state free credits/coupons may be usable only in Sandbox/Playground, not API/Workflows; check before automation.</dd></div>
+          </dl>
+          <blockquote>Get started with a free tier and upgrade as you need more resources. Free credits and free request coupons are only usable in Sandbox and the Playground.</blockquote>
+          <footer>
+            <span>检查日期 2026-05-27</span>
+            <span class="links"><a href="https://fal.ai/pricing" target="_blank" rel="noopener noreferrer">官方来源 ↗</a><a href="https://fal.ai/docs/documentation/model-apis/sandbox" target="_blank" rel="noopener noreferrer">更多官方信息 ↗</a></span>
+          </footer>
+        </div>
+      </article>
+
+      <article class="card" data-region="Global" data-category="signup-credits">
+        <button class="summary" type="button" aria-expanded="false" aria-controls="detail-22">
+          <span>
+            <small>Global</small>
+            <strong>Novita AI</strong>
+          </span>
+          <span class="badge">signup-credits</span>
+          <span class="toggle">点开看详情</span>
+        </button>
+        <p class="offer zh">Novita AI 官方注册页显示新用户赠送免费额度；推荐计划还会给双方 LLM API credits。</p>
+        <div class="details" id="detail-22" hidden>
+          <p class="offer">Novita AI signup page advertises free credit for new accounts, and a referral program grants LLM API credits to both sides.</p>
+          <dl>
+            <div><dt>额度</dt><dd>$1 free credit on signup; referral page advertises $10 + $10 LLM API credits.</dd></div>
+            <div><dt>领取条件</dt><dd>New Novita AI account; referral credits require referral flow.</dd></div>
+            <div><dt>注意事项</dt><dd>Third-party guides sometimes quote different signup amounts; rely on the official register/referral pages currently shown.</dd></div>
+          </dl>
+          <blockquote>Join Novita AI today and get $1 free credit. Refer a friend to Novita and both earn $10 in LLM API credits.</blockquote>
+          <footer>
+            <span>检查日期 2026-05-27</span>
+            <span class="links"><a href="https://novita.ai/user/register" target="_blank" rel="noopener noreferrer">官方来源 ↗</a><a href="https://novita.ai/referral" target="_blank" rel="noopener noreferrer">更多官方信息 ↗</a></span>
+          </footer>
+        </div>
+      </article>
+
+      <article class="card" data-region="Global" data-category="free-tokens">
+        <button class="summary" type="button" aria-expanded="false" aria-controls="detail-23">
+          <span>
+            <small>Global</small>
+            <strong>Jina AI Embeddings / Reranker / Reader</strong>
+          </span>
+          <span class="badge">free-tokens</span>
+          <span class="toggle">点开看详情</span>
+        </button>
+        <p class="offer zh">Jina AI 页面显示可免费试用 reranker/API token，用于 embeddings、rerank、reader 等搜索基础设施能力。</p>
+        <div class="details" id="detail-23" hidden>
+          <p class="offer">Jina AI product pages expose free API-token usage for embeddings/reranker/reader-style search infrastructure APIs.</p>
+          <dl>
+            <div><dt>额度</dt><dd>Free token limit; public copy has advertised 1M free API tokens for embeddings, but verify current dashboard amount.</dd></div>
+            <div><dt>领取条件</dt><dd>Jina AI account/API key.</dd></div>
+            <div><dt>注意事项</dt><dd>Exact free-token pool can vary by product and current campaign; check account quota after creating a key.</dd></div>
+          </dl>
+          <blockquote>Try reranker API for free. Once the free token limit is reached, users can purchase additional tokens for their API keys.</blockquote>
+          <footer>
+            <span>检查日期 2026-05-27</span>
+            <span class="links"><a href="https://jina.ai/embeddings/" target="_blank" rel="noopener noreferrer">官方来源 ↗</a><a href="https://jina.ai/" target="_blank" rel="noopener noreferrer">更多官方信息 ↗</a></span>
+          </footer>
+        </div>
+      </article>
+
+      <article class="card" data-region="Global startup program" data-category="startup-program">
+        <button class="summary" type="button" aria-expanded="false" aria-controls="detail-24">
+          <span>
+            <small>Global startup program</small>
+            <strong>Perplexity for Startups / API Credits</strong>
+          </span>
+          <span class="badge">startup-program</span>
+          <span class="toggle">点开看详情</span>
+        </button>
+        <p class="offer zh">Perplexity for Startups 面向符合条件的初创公司，官方页面写有 Enterprise Pro 试用和 API credits。</p>
+        <div class="details" id="detail-24" hidden>
+          <p class="offer">Perplexity&#x27;s startup program advertises API credits bundled with Enterprise Pro access for eligible startups.</p>
+          <dl>
+            <div><dt>额度</dt><dd>Up to $5,000 in API credits for eligible startups, plus six months of Enterprise Pro seats.</dd></div>
+            <div><dt>领取条件</dt><dd>Startup &lt;5 years old, &lt;$20M raised, and backed by an approved/eligible startup partner or investor per Perplexity terms.</dd></div>
+            <div><dt>注意事项</dt><dd>Not a general-user free tier; eligibility-gated and subject to Perplexity program changes.</dd></div>
+          </dl>
+          <blockquote>Perplexity for Startups offers 6 months free of Enterprise Pro (50 seats) + $5K in API credits.</blockquote>
+          <footer>
+            <span>检查日期 2026-05-27</span>
+            <span class="links"><a href="https://www.perplexity.ai/startups/" target="_blank" rel="noopener noreferrer">官方来源 ↗</a><a href="https://docs.perplexity.ai/docs/getting-started/overview" target="_blank" rel="noopener noreferrer">更多官方信息 ↗</a></span>
+          </footer>
+        </div>
+      </article>
+
+      <article class="card" data-region="Global / X developer regions" data-category="credit-bonus">
+        <button class="summary" type="button" aria-expanded="false" aria-controls="detail-25">
+          <span>
+            <small>Global / X developer regions</small>
+            <strong>xAI API + X Developer Credits</strong>
+          </span>
+          <span class="badge">credit-bonus</span>
+          <span class="toggle">点开看详情</span>
+        </button>
+        <p class="offer zh">X API 官方价格文档说明：购买 X API credits 后，按账期累计消费可获得 free xAI API credits，需要关联 xAI team。</p>
+        <div class="details" id="detail-25" hidden>
+          <p class="offer">X developer pricing docs describe earning free xAI API credits when purchasing X API credits and linking an xAI team.</p>
+          <dl>
+            <div><dt>额度</dt><dd>Bonus free xAI API credits based on cumulative X API credit spend during a billing cycle.</dd></div>
+            <div><dt>领取条件</dt><dd>X developer account with X API credits; linked xAI team in developer console.</dd></div>
+            <div><dt>注意事项</dt><dd>This is a spend-linked bonus, not no-cost signup credit; verify current xAI/X country and billing requirements.</dd></div>
+          </dl>
+          <blockquote>Free xAI API credits: When you purchase X API credits, you can earn free xAI API credits based on your cumulative spend during a billing cycle.</blockquote>
+          <footer>
+            <span>检查日期 2026-05-27</span>
+            <span class="links"><a href="https://docs.x.com/x-api/getting-started/pricing" target="_blank" rel="noopener noreferrer">官方来源 ↗</a><a href="https://x.ai/api" target="_blank" rel="noopener noreferrer">更多官方信息 ↗</a></span>
+          </footer>
+        </div>
+      </article>
+
+      <article class="card" data-region="Global" data-category="free-api-access">
+        <button class="summary" type="button" aria-expanded="false" aria-controls="detail-26">
+          <span>
+            <small>Global</small>
+            <strong>SambaNova Cloud</strong>
+          </span>
+          <span class="badge">free-api-access</span>
+          <span class="toggle">点开看详情</span>
+        </button>
+        <p class="offer zh">SambaNova Cloud 提供托管开源模型 API，适合开发者免费/低门槛体验高速推理；具体速率限制以 Cloud 控制台为准。</p>
+        <div class="details" id="detail-26" hidden>
+          <p class="offer">SambaNova Cloud provides developer API access to hosted open-source models, with public materials describing free API access for getting started.</p>
+          <dl>
+            <div><dt>额度</dt><dd>Free developer API access / rate-limited usage; exact RPM and model availability vary.</dd></div>
+            <div><dt>领取条件</dt><dd>SambaNova Cloud account and API key.</dd></div>
+            <div><dt>注意事项</dt><dd>Official landing page is console-first; confirm current rate limits and billing requirements after login.</dd></div>
+          </dl>
+          <blockquote>SambaNova Cloud delivers the fastest AI inference with state-of-the-art models. API Keys. AI Starter Kits.</blockquote>
+          <footer>
+            <span>检查日期 2026-05-27</span>
+            <span class="links"><a href="https://cloud.sambanova.ai/apis" target="_blank" rel="noopener noreferrer">官方来源 ↗</a><a href="https://sambanova.ai/" target="_blank" rel="noopener noreferrer">更多官方信息 ↗</a></span>
+          </footer>
+        </div>
+      </article>
+
+      <article class="card" data-region="Global" data-category="free-compute">
+        <button class="summary" type="button" aria-expanded="false" aria-controls="detail-27">
+          <span>
+            <small>Global</small>
+            <strong>Pollinations AI</strong>
+          </span>
+          <span class="badge">free-compute</span>
+          <span class="toggle">点开看详情</span>
+        </button>
+        <p class="offer zh">Pollinations 官方首页主打 free compute 和社区支持，适合用免费 API/端点快速做文本、图片等轻量应用原型。</p>
+        <div class="details" id="detail-27" hidden>
+          <p class="offer">Pollinations advertises free compute and easy APIs for building AI apps.</p>
+          <dl>
+            <div><dt>额度</dt><dd>Free compute / community-supported API usage; no fixed token-credit amount published in the snippet.</dd></div>
+            <div><dt>领取条件</dt><dd>Public API usage according to Pollinations terms and endpoints.</dd></div>
+            <div><dt>注意事项</dt><dd>Community/free compute can have availability, quality, and rate-limit tradeoffs; do not treat as SLA-backed production credit.</dd></div>
+          </dl>
+          <blockquote>Build AI apps with easy APIs, free compute, and community support.</blockquote>
+          <footer>
+            <span>检查日期 2026-05-27</span>
+            <span class="links"><a href="https://pollinations.ai/" target="_blank" rel="noopener noreferrer">官方来源 ↗</a><a href="https://github.com/pollinations/pollinations" target="_blank" rel="noopener noreferrer">更多官方信息 ↗</a></span>
+          </footer>
+        </div>
       </article>
     </section>
   </main>
@@ -331,7 +725,16 @@
     q.addEventListener('input', () => {
       const term = q.value.trim().toLowerCase(); let n = 0;
       cards.forEach(card => { const show = !term || card.textContent.toLowerCase().includes(term); card.style.display = show ? '' : 'none'; if (show) n++; });
-      count.textContent = `${n} offers`;
+      count.textContent = `${n} 条机会`;
+    });
+    document.querySelectorAll('.summary').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const detail = document.getElementById(btn.getAttribute('aria-controls'));
+        const open = btn.getAttribute('aria-expanded') === 'true';
+        btn.setAttribute('aria-expanded', String(!open));
+        detail.hidden = open;
+        btn.querySelector('.toggle').textContent = open ? '点开看详情' : '收起详情';
+      });
     });
   </script>
 </body>
